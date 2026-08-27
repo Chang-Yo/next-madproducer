@@ -1,0 +1,29 @@
+# The complete WordPress/database snapshot is sensitive and must stay local.
+legacy/
+
+# Local runtime data and database/media backups.
+.local-data/
+backups/
+
+# Secrets. Keep only documented examples in version control.
+.env
+.env.*
+!.env.example
+
+# JavaScript/Astro output.
+node_modules/
+.pnpm-store/
+.astro/
+dist/
+coverage/
+*.log
+
+# Generated migration reports may contain source content or identifiers.
+tools/migration/reports/*
+
+# Editor and OS files.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
