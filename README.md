@@ -38,18 +38,18 @@ docs/adr/                         架构决策记录
 legacy/                           原 WordPress、SQL、提取数据和旧报告
 ```
 
-目录已经创建，但还没有初始化 Astro、Directus 或 pnpm workspace。这样可以先确认工程边界，再逐项生成代码，避免脚手架把结构带偏。
+pnpm workspace、Astro、Directus 和共享检查工具已经初始化。Directus 目前只安装了程序包，尚未连接或修改 MySQL。
 
 ## 本机已核验环境
 
-| 工具 | 状态 |
-|---|---|
-| MySQL Service | `MySQL84` 正在运行 |
+| 工具                | 状态                                                         |
+| ------------------- | ------------------------------------------------------------ |
+| MySQL Service       | `MySQL84` 正在运行                                           |
 | MySQL Server/Client | `8.4.11`，位于 `C:\Program Files\MySQL\MySQL Server 8.4\bin` |
-| Node.js | `24.14.1` |
-| pnpm | `11.17.0` |
-| Git | `2.53.0.windows.2` |
-| rg | 已安装 |
+| Node.js             | `22.23.2`                                                    |
+| pnpm                | `11.17.0`                                                    |
+| Git                 | `2.53.0.windows.2`                                           |
+| rg                  | 已安装                                                       |
 
 `mysql.exe` 尚未加入 `PATH`，因此现在应使用完整路径验证：
 
@@ -67,14 +67,45 @@ legacy/                           原 WordPress、SQL、提取数据和旧报告
 4. 不在代码、Markdown、日志或命令历史中写 MySQL 密码和 API key；以后使用本机 `.env`，只提交 `.env.example`。
 5. 团队资料和邮件订阅数据不进入新站数据库。
 
+## 已锁定的前端工具链
+
+| 工具         |     版本 |
+| ------------ | -------: |
+| Astro        |  `7.2.8` |
+| TypeScript   |  `6.0.3` |
+| Tailwind CSS |  `4.3.3` |
+| Astro Check  | `0.9.10` |
+| ESLint       | `10.9.1` |
+| Vitest       | `4.1.11` |
+
+TypeScript 7 暂不使用，原因和复核条件见 [ADR-0001](./docs/adr/0001-use-typescript-6-for-astro-tooling.md)。
+
+Directus 自带的旧扩展构建工具仍要求 TypeScript 5.9.3，因此该版本只安装在 `services/directus` 内部；新站源码统一使用 TypeScript 6.0.3。
+
+## 常用命令
+
+```powershell
+# 安装 package.json 中锁定的精确版本
+pnpm install
+
+# 启动本地 Astro：http://127.0.0.1:4321
+pnpm dev
+
+# 依次执行格式、lint、类型、测试和静态构建检查
+pnpm check
+
+# 仅在创建数据库并配置 services/directus/.env 后使用
+pnpm directus
+```
+
+`pnpm-workspace.yaml` 只允许 `argon2`、`esbuild`、`isolated-vm` 和 `protobufjs` 执行安装脚本；未使用的 Oracle、SQLite 和可选 AI 依赖脚本被明确禁止。
+
 ## 推荐的下一步顺序
 
-1. 初始化 pnpm workspace 和共享 TypeScript 配置。
-2. 确认 MySQL 管理账号连接方式，创建 `madproducer_dev` 与可重建的 `madproducer_migration_test` 数据库。
-3. 本地安装 Directus，连接 `madproducer_dev`，建立最小 Article Schema。
-4. 初始化 Astro，完成最小中文/英文页面和 Directus adapter。
-5. 用少量固定样本打通“提取 → 转换 → 导入 → 页面显示 → 对账”。
-6. 样本流程可重复后，再设计完整 Schema 和全量迁移。
+1. 确认 MySQL 管理账号连接方式，创建 `madproducer_dev` 与可重建的 `madproducer_migration_test` 数据库。
+2. 配置 Directus 本地 `.env`，连接 `madproducer_dev`，建立最小 Article Schema。
+3. 将 Astro 的示例数据替换成第一篇 Directus 测试文章。
+4. 用少量固定样本打通“提取 → 转换 → 导入 → 页面显示 → 对账”。
+5. 样本流程可重复后，再设计完整 Schema 和全量迁移。
 
-数据库创建和 Directus 安装会改变本机状态，应在下一步确认连接方式后执行；本轮没有创建或修改任何 MySQL 数据库。
-
+数据库创建和 Directus bootstrap 会改变本机状态，应在下一步确认连接方式后执行；当前工具链安装不会创建或修改任何 MySQL 数据库。

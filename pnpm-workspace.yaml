@@ -1,0 +1,15 @@
+packages:
+  - apps/*
+  - services/*
+  - packages/*
+  - tools/*
+allowBuilds:
+  argon2: true
+  braintrust: false
+  esbuild: true
+  isolated-vm: true
+  oracledb: false
+  protobufjs: true
+  sqlite3: false
+minimumReleaseAgeExclude:
+  - astro@7.2.8

@@ -1,0 +1,17 @@
+{
+  "name": "@madproducer/directus",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "bootstrap": "directus bootstrap",
+    "dev": "directus start",
+    "schema:apply": "directus schema apply ./snapshots/current.yaml",
+    "schema:snapshot": "directus schema snapshot ./snapshots/current.yaml"
+  },
+  "dependencies": {
+    "directus": "12.3.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

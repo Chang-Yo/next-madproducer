@@ -1,0 +1,27 @@
+---
+import { t, type Locale } from "@madproducer/i18n";
+import { containerClass } from "@madproducer/ui";
+import "../styles/global.css";
+
+interface Props {
+  locale: Locale;
+  title?: string;
+}
+
+const { locale, title = t(locale, "site.title") } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main class={containerClass}>
+      <slot />
+    </main>
+  </body>
+</html>

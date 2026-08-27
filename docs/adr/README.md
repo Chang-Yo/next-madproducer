@@ -31,4 +31,3 @@ ADR（Architecture Decision Record）用于记录“为什么做这个选择”�
 ```
 
 ADR 只记录重要且难以逆转的选择。普通文件命名、组件颜色等不需要 ADR。
-

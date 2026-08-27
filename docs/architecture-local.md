@@ -53,10 +53,10 @@ flowchart LR
 
 一个 MySQL Server 可以同时放多个 Database。我们会保留两个：
 
-| Database | 用途 | 是否允许清空重建 |
-|---|---|---:|
-| `madproducer_dev` | Directus 和 Astro 的日常开发数据 | 谨慎 |
-| `madproducer_migration_test` | 反复测试完整迁移 | 是 |
+| Database                     | 用途                             | 是否允许清空重建 |
+| ---------------------------- | -------------------------------- | ---------------: |
+| `madproducer_dev`            | Directus 和 Astro 的日常开发数据 |             谨慎 |
+| `madproducer_migration_test` | 反复测试完整迁移                 |               是 |
 
 不会使用 WordPress 原数据库名，也不会把 `all.sql` 整体恢复进去。
 
@@ -117,14 +117,14 @@ Directus API response
 
 ## 6. 为什么分成 apps、services、packages、tools
 
-| 目录 | 含义 | 例子 |
-|---|---|---|
-| `apps` | 用户直接使用的应用 | Astro 网站 |
-| `services` | 独立运行的后台程序 | Directus、翻译 Worker |
-| `packages` | 被多个应用复用的代码，不单独运行 | UI、i18n、领域类型 |
-| `tools` | 开发或迁移时手动运行的命令 | WordPress ETL |
-| `infra` | 本机启动和配置说明 | PowerShell/Compose 配置 |
-| `docs` | 设计、决策和操作说明 | ADR、迁移 runbook |
+| 目录       | 含义                             | 例子                    |
+| ---------- | -------------------------------- | ----------------------- |
+| `apps`     | 用户直接使用的应用               | Astro 网站              |
+| `services` | 独立运行的后台程序               | Directus、翻译 Worker   |
+| `packages` | 被多个应用复用的代码，不单独运行 | UI、i18n、领域类型      |
+| `tools`    | 开发或迁移时手动运行的命令       | WordPress ETL           |
+| `infra`    | 本机启动和配置说明               | PowerShell/Compose 配置 |
+| `docs`     | 设计、决策和操作说明             | ADR、迁移 runbook       |
 
 这不是为了追求目录数量，而是防止依赖混乱。例如 `packages/ui` 不应该读取 MySQL 密码，Astro 组件也不应该直接解析 WordPress shortcode。
 
@@ -181,10 +181,12 @@ Directus API response
 
 ### Step 1：工程初始化
 
-- 创建 pnpm workspace；
-- 建立共享 TypeScript、lint、format 配置；
-- 初始化最小 Astro 应用；
-- 暂不安装翻译、搜索或复杂 UI 库。
+- 状态：已完成；
+- 已创建 pnpm workspace 和精确版本 lockfile；
+- 已接入 TypeScript、Astro Check、ESLint、Prettier 和 Vitest；
+- 已初始化最小 `zh-CN/en` Astro 页面、Tailwind 和共享 packages；
+- Directus 程序包已安装，但尚未 bootstrap 或连接 MySQL；
+- 翻译供应商、搜索和复杂 UI 库仍未安装。
 
 ### Step 2：数据库与 Directus
 
@@ -223,4 +225,3 @@ Directus API response
 - 不导入用户密码、团队资料或订阅者；
 - 不在 Directus 中一次性建立最终所有 Collection；
 - 不在样本链路验证前安装大量组件库和自动化服务。
-

@@ -9,18 +9,18 @@
 
 ### 1.1 已确定
 
-| 范围 | 决策 |
-|---|---|
-| Web | Astro `7.2.6`、TypeScript `7.0.2`、Tailwind CSS `4.3.3` |
-| CMS | Directus `12.3.1`，自托管，固定镜像版本与摘要 |
-| Database | MySQL `8.4 LTS`，新建 Schema，不恢复 WordPress 原库 |
-| 语言 | 仅 `zh-CN` 和 `en`；中文路由无前缀，英文路由使用 `/en/` |
-| 界面翻译 | 主题、导航、按钮、状态和提示使用版本库内 i18n 资源，不调用翻译 API |
+| 范围     | 决策                                                                                                    |
+| -------- | ------------------------------------------------------------------------------------------------------- |
+| Web      | Astro `7.2.8`、TypeScript `6.0.3`、Tailwind CSS `4.3.3`；2027-02-27 复核 TypeScript 7 工具链支持        |
+| CMS      | Directus `12.3.1`，自托管，固定镜像版本与摘要                                                           |
+| Database | MySQL `8.4 LTS`，新建 Schema，不恢复 WordPress 原库                                                     |
+| 语言     | 仅 `zh-CN` 和 `en`；中文路由无前缀，英文路由使用 `/en/`                                                 |
+| 界面翻译 | 主题、导航、按钮、状态和提示使用版本库内 i18n 资源，不调用翻译 API                                      |
 | 内容翻译 | 仅 `Article`（含旧 WordPress `post`）的 title/excerpt/body/SEO 可以调用翻译 API；结果持久缓存并人工确认 |
-| CMS 权限 | 所有获准登录 Studio 的具名人员均为 Administrator；公共读取和机器账号仍使用最小权限 |
-| 首版范围 | 文章、比赛、组织、作者、页面、FAQ、下载、表格、Bilibili、搜索、SEO、Redirect |
-| 首版不做 | 团队资料、邮件订阅/退订/发送、通用页面搭建器、评论、电商、PWA、文章翻译以外的 AI 生成 |
-| 迁移重点 | 先打通 Schema、样本导入、构建、对账、发布和回滚，再导入全量数据 |
+| CMS 权限 | 所有获准登录 Studio 的具名人员均为 Administrator；公共读取和机器账号仍使用最小权限                      |
+| 首版范围 | 文章、比赛、组织、作者、页面、FAQ、下载、表格、Bilibili、搜索、SEO、Redirect                            |
+| 首版不做 | 团队资料、邮件订阅/退订/发送、通用页面搭建器、评论、电商、PWA、文章翻译以外的 AI 生成                   |
+| 迁移重点 | 先打通 Schema、样本导入、构建、对账、发布和回滚，再导入全量数据                                         |
 
 ### 1.2 实施前仍需决定
 
@@ -72,15 +72,15 @@ flowchart LR
 
 ### 3.1 运行组件
 
-| 组件 | 职责 | 是否在访客请求链路 |
-|---|---|---:|
-| Astro Web | 路由、页面组合、SEO、静态搜索索引、受保护预览 | 静态页面是；CMS 数据读取不是 |
-| Directus | 内容编辑、媒体元数据、工作状态、发布事件、Schema 管理 | 否 |
-| MySQL 8.4 | 内容、关系、翻译缓存、Redirect 和迁移映射 | 否 |
-| 对象存储/CDN | 原始媒体、派生图片和静态构建产物 | 是 |
-| Build Dispatcher | 校验 Webhook、去重/合并事件、触发 Astro 构建 | 否 |
-| Translation Worker | Article 翻译、缓存、失败重试和审计 | 否 |
-| Legacy ETL | 只读抽取 WordPress、转换、导入、对账 | 否；迁移完成后停用 |
+| 组件               | 职责                                                  |           是否在访客请求链路 |
+| ------------------ | ----------------------------------------------------- | ---------------------------: |
+| Astro Web          | 路由、页面组合、SEO、静态搜索索引、受保护预览         | 静态页面是；CMS 数据读取不是 |
+| Directus           | 内容编辑、媒体元数据、工作状态、发布事件、Schema 管理 |                           否 |
+| MySQL 8.4          | 内容、关系、翻译缓存、Redirect 和迁移映射             |                           否 |
+| 对象存储/CDN       | 原始媒体、派生图片和静态构建产物                      |                           是 |
+| Build Dispatcher   | 校验 Webhook、去重/合并事件、触发 Astro 构建          |                           否 |
+| Translation Worker | Article 翻译、缓存、失败重试和审计                    |                           否 |
+| Legacy ETL         | 只读抽取 WordPress、转换、导入、对账                  |           否；迁移完成后停用 |
 
 ### 3.2 关键边界
 
@@ -222,18 +222,18 @@ Worker 依赖内部 `TranslationProvider` 接口：输入是结构化 Article pa
 
 ### 7.1 核心领域
 
-| 聚合 | 核心关系 |
-|---|---|
-| Article | translations、author、categories/tags、hero media、content blocks、source/result contest relations |
-| Contest | translations、venue、organizations、source/result articles、facts |
-| Organization | translations、type、links、contests |
-| Author | display name、bio、avatar、legacy ID；与 Directus 登录账号分离 |
-| Page/FAQ/Download | translations、media、固定模板所需字段 |
-| Media | object key、mime、size、hash、alt、credit/license、legacy attachment ID |
-| Navigation | locale、树形 item、内部 route 或外部 URL |
-| Redirect | old path、new path/410、状态码、来源 |
-| LegacyIdMap | source type/ID、新 ID、checksum、迁移版本 |
-| TranslationCache | 内容 hash、翻译配置版本、结果、状态、重试和用量 |
+| 聚合              | 核心关系                                                                                           |
+| ----------------- | -------------------------------------------------------------------------------------------------- |
+| Article           | translations、author、categories/tags、hero media、content blocks、source/result contest relations |
+| Contest           | translations、venue、organizations、source/result articles、facts                                  |
+| Organization      | translations、type、links、contests                                                                |
+| Author            | display name、bio、avatar、legacy ID；与 Directus 登录账号分离                                     |
+| Page/FAQ/Download | translations、media、固定模板所需字段                                                              |
+| Media             | object key、mime、size、hash、alt、credit/license、legacy attachment ID                            |
+| Navigation        | locale、树形 item、内部 route 或外部 URL                                                           |
+| Redirect          | old path、new path/410、状态码、来源                                                               |
+| LegacyIdMap       | source type/ID、新 ID、checksum、迁移版本                                                          |
+| TranslationCache  | 内容 hash、翻译配置版本、结果、状态、重试和用量                                                    |
 
 首版明确不创建 `PersonProfile`、`TeamMember`、`Subscriber`、`Topic`、`Subscription`、`Campaign` 等集合。
 
@@ -263,14 +263,14 @@ Worker 依赖内部 `TranslationProvider` 接口：输入是结构化 Article pa
 
 ### 7.4 Directus 账号与权限
 
-| 身份 | 权限 |
-|---|---|
-| CMS 人员 | 独立账号，全部 Administrator；禁止共享账号 |
-| Build Reader | 只读已发布内容和必需媒体元数据 |
-| Preview Reader | 短时读取指定草稿；只供受保护预览服务 |
+| 身份               | 权限                                                                     |
+| ------------------ | ------------------------------------------------------------------------ |
+| CMS 人员           | 独立账号，全部 Administrator；禁止共享账号                               |
+| Build Reader       | 只读已发布内容和必需媒体元数据                                           |
+| Preview Reader     | 短时读取指定草稿；只供受保护预览服务                                     |
 | Translation Worker | 读取 Article，写 ArticleTranslation/TranslationCache，不可改 Schema/权限 |
-| Migration Loader | 仅迁移窗口启用；限定业务集合，迁移结束即撤销 |
-| Public role | 默认无 Directus 数据权限；公共内容由静态站提供 |
+| Migration Loader   | 仅迁移窗口启用；限定业务集合，迁移结束即撤销                             |
+| Public role        | 默认无 Directus 数据权限；公共内容由静态站提供                           |
 
 “CMS 默认管理员”只适用于具名内部人员，不适用于 token、Webhook 或服务账号。所有管理员启用 MFA、审计日志和独立凭据；团队扩大或出现外部协作者前必须拆分角色。
 
@@ -310,22 +310,22 @@ Worker 依赖内部 `TranslationProvider` 接口：输入是结构化 Article pa
 
 ### 8.3 缓存层次
 
-| 层 | 内容 | 失效方式 |
-|---|---|---|
-| CDN | HTML、JS、CSS、搜索索引、派生媒体 | 新构建版本或文件 hash |
-| Astro build | 单次构建内的 CMS 查询 | 构建结束即释放 |
-| TranslationCache | Article 翻译结果 | 内容/模型/prompt/术语版本变化产生新 key |
-| Bilibili metadata | 标题等非关键展示数据 | 手工/Worker 刷新；播放器 URL 不缓存鉴权信息 |
+| 层                | 内容                              | 失效方式                                    |
+| ----------------- | --------------------------------- | ------------------------------------------- |
+| CDN               | HTML、JS、CSS、搜索索引、派生媒体 | 新构建版本或文件 hash                       |
+| Astro build       | 单次构建内的 CMS 查询             | 构建结束即释放                              |
+| TranslationCache  | Article 翻译结果                  | 内容/模型/prompt/术语版本变化产生新 key     |
+| Bilibili metadata | 标题等非关键展示数据              | 手工/Worker 刷新；播放器 URL 不缓存鉴权信息 |
 
 ## 9. 环境与部署
 
 ### 9.1 环境隔离
 
-| 环境 | 用途 | 数据规则 |
-|---|---|---|
-| Local | 开发、Schema、迁移样本 | Compose；匿名/样本数据，禁止复制生产 Secret |
-| Staging | 全链路、迁移演练、内容验收 | 独立 DB/bucket/Directus；可用脱敏生产快照 |
-| Production | 正式编辑与发布 | 独立账号、网络、DB、bucket、Secret |
+| 环境       | 用途                       | 数据规则                                    |
+| ---------- | -------------------------- | ------------------------------------------- |
+| Local      | 开发、Schema、迁移样本     | Compose；匿名/样本数据，禁止复制生产 Secret |
+| Staging    | 全链路、迁移演练、内容验收 | 独立 DB/bucket/Directus；可用脱敏生产快照   |
+| Production | 正式编辑与发布             | 独立账号、网络、DB、bucket、Secret          |
 
 环境之间不共享 MySQL、对象存储前缀、Directus key 或翻译 API key。配置使用相同变量名，值由各环境 Secret Manager 注入。
 
@@ -373,14 +373,14 @@ Worker 依赖内部 `TranslationProvider` 接口：输入是结构化 Article pa
 
 ### 10.3 测试分层
 
-| 层 | 必测内容 |
-|---|---|
-| Unit | locale/route helper、translation hash、HTML 清理、shortcode 转换、状态计算 |
-| Contract | Directus 返回数据到领域对象；缺字段和未知 block 必须显式失败 |
-| Migration | 数量、关系、checksum、幂等、重复执行、错误报告 |
-| Build | 全路由生成、无草稿泄漏、搜索索引分语言、SEO 链接 |
-| E2E | 首页→列表→详情、语言切换、Bilibili 占位、404/301/410、CMS 预览 |
-| Recovery | 数据库恢复、对象存储版本恢复、静态站回滚 |
+| 层        | 必测内容                                                                   |
+| --------- | -------------------------------------------------------------------------- |
+| Unit      | locale/route helper、translation hash、HTML 清理、shortcode 转换、状态计算 |
+| Contract  | Directus 返回数据到领域对象；缺字段和未知 block 必须显式失败               |
+| Migration | 数量、关系、checksum、幂等、重复执行、错误报告                             |
+| Build     | 全路由生成、无草稿泄漏、搜索索引分语言、SEO 链接                           |
+| E2E       | 首页→列表→详情、语言切换、Bilibili 占位、404/301/410、CMS 预览             |
+| Recovery  | 数据库恢复、对象存储版本恢复、静态站回滚                                   |
 
 ## 11. 旧站迁移架构
 

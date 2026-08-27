@@ -1,0 +1,8 @@
+{
+  "home.description": "当前先在本机搭建内容模型、迁移流程和网页框架。",
+  "home.eyebrow": "本地迁移阶段",
+  "home.heading": "MAD Producer 新站",
+  "site.title": "MAD Producer",
+  "status.toolchain": "工程工具链已初始化",
+  "status.toolchainDescription": "Astro、TypeScript、Tailwind、格式检查、类型检查和测试已经接入。"
+}

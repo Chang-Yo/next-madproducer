@@ -1,0 +1,25 @@
+{
+  "name": "@madproducer/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro check && astro build",
+    "check": "astro check",
+    "dev": "astro dev --host 127.0.0.1",
+    "preview": "astro preview --host 127.0.0.1",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@madproducer/content": "workspace:*",
+    "@madproducer/i18n": "workspace:*",
+    "@madproducer/ui": "workspace:*",
+    "@tailwindcss/vite": "4.3.3",
+    "astro": "7.2.8",
+    "tailwindcss": "4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "typescript": "6.0.3"
+  }
+}

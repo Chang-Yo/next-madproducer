@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, "Noto Sans SC", system-ui, sans-serif;
+  --color-page: #f7f7f5;
+  --color-ink: #171717;
+  --color-muted: #676767;
+  --color-accent: #d7352a;
+}
+
+html {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}

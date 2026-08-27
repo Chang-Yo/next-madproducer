@@ -1,0 +1,8 @@
+{
+  "home.description": "We are building the content model, migration flow, and site framework locally first.",
+  "home.eyebrow": "Local migration phase",
+  "home.heading": "The new MAD Producer site",
+  "site.title": "MAD Producer",
+  "status.toolchain": "The engineering toolchain is initialized",
+  "status.toolchainDescription": "Astro, TypeScript, Tailwind, formatting, type checks, and tests are wired up."
+}
